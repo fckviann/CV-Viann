@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="FZLVIAN — Informatics Engineering student at ITS, exploring technology, leadership, public speaking, and event management." />
-  <meta name="theme-color" content="#0055a4" />
-  <link rel="icon" href="/favicon.svg" />
+  <meta name="theme-color" content="#0756a8" />
+  <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -30,10 +30,10 @@
     <a class="active" href="#home" aria-label="Home"><span>00</span></a>
     <a href="#about" aria-label="About"><span>01</span></a>
     <a href="#experience" aria-label="Experience"><span>02</span></a>
-    <a href="#leadership" aria-label="Leadership"><span>03</span></a>
+    <a href="#leadership" aria-label="Education"><span>03</span></a>
     <a href="#achievements" aria-label="Achievements"><span>04</span></a>
     <a href="#skills" aria-label="Skills"><span>05</span></a>
-    <a href="#growth" aria-label="Growth"><span>06</span></a>
+    <a href="#portfolio" aria-label="Portfolio"><span>06</span></a>
     <a href="#contact" aria-label="Contact"><span>07</span></a>
   </nav>
 
@@ -41,11 +41,13 @@
     <nav class="nav container" aria-label="Navigasi utama">
       <a class="wordmark" href="#home" aria-label="FZLVIAN, kembali ke beranda">FZLVIAN</a>
       <div class="nav-panel" id="nav-panel">
+        <span class="nav-active-indicator" aria-hidden="true"></span>
         <a class="nav-link active" href="#home">Home</a>
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#leadership">Leadership</a>
+        <a class="nav-link" href="#leadership">Education</a>
         <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
         <a class="nav-link" href="#contact">Contact</a>
         <a class="button button-small cv-link" href="/assets/files/cv.pdf" download aria-disabled="true">
           Download CV
@@ -74,18 +76,17 @@
             Leading <span>People.</span><br />
             Making Things <em>Happen.</em>
           </h1>
-          <p class="hero-intro">
-            Saya adalah mahasiswa S1 Teknik Informatika ITS yang memiliki ketertarikan pada kepemimpinan,
-            manajemen acara, organisasi, dan pengembangan diri. Saya senang mengubah ide menjadi kegiatan
-            yang terstruktur melalui kolaborasi, komunikasi, dan eksekusi menggunakan cara berpikir dan algoritma yang
-            baik.
-          </p>
           <p class="location"><span></span> Based in Surabaya, Indonesia</p>
         </div>
 
         <div class="portrait-stage reveal reveal-delay" aria-label="Area foto profil">
           <div class="portrait-frame">
-            <img src="assets/images/profile.jpeg" alt="Profile Photo" class="portrait-image" />
+            <img src="/assets/images/profile.jpeg" alt="Profile Photo" class="portrait-image" />
+            <div class="portrait-fallback" aria-hidden="true">
+              <span class="portrait-fallback-code">FZL / 01</span>
+              <strong>AF</strong>
+              <small>Informatics · Leadership · Ideas</small>
+            </div>
             <span class="frame-corner frame-corner-a" aria-hidden="true"></span>
             <span class="frame-corner frame-corner-b" aria-hidden="true"></span>
           </div>
@@ -96,13 +97,14 @@
             <span></span><span></span><span></span><span></span>
           </div>
         </div>
+      </div>
 
-        <div class="focus-strip" aria-label="Area fokus profesional">
-          <div class="container">
-            <span>Informatics</span><i></i><span>Leadership</span><i></i><span>Public Speaking</span><i></i><span>Event
-              Management</span>
-          </div>
+      <div class="focus-strip" aria-label="Area fokus profesional">
+        <div class="container">
+          <span>Informatics</span><i></i><span>Leadership</span><i></i><span>Public
+            Speaking</span><i></i><span>Problem Solving</span>
         </div>
+      </div>
     </section>
 
     <section class="section section-track" id="about" aria-labelledby="about-title">
@@ -111,23 +113,20 @@
           <p class="section-label">01 / About Me</p>
           <h2 id="about-title">My Life, My Way, My Principle.</h2>
         </header>
-        <div class="about-layout">
-          <p class="about-statement reveal">I bring clarity to ideas, structure to teams, and energy to every path.</p>
-          <div class="about-detail reveal">
-            <p>
-              Mahasiswa Informatika Institut Teknologi Sepuluh Nopember yang memiliki ketertarikan pada bidang
-              organisasi, kepanitiaan, dan pengembangan diri, khususnya dalam aspek manajerial, komunikasi, dan
-              leadership. Memiliki pengalaman dalam perencanaan dan pelaksanaan acara serta pengalaman memimpin
-              organisasi sebagai koordinator tim dan pengelolaan program kerja. Memiliki kemampuan public speaking
-              sebagai Master of Ceremony serta kemampuan komunikasi yang baik dalam membangun relasi dengan berbagai
-              pihak.
-            </p>
-            <div class="focus-list">
-              <div><span>01</span><strong>Leadership &amp; Team Coordination</strong></div>
-              <div><span>02</span><strong>Public Speaking &amp; Communication</strong></div>
-              <div><span>03</span><strong>Event Planning &amp; Execution</strong></div>
-            </div>
-          </div>
+        <p>
+          Saya adalah mahasiswa S1 Teknik Informatika ITS yang memiliki ketertarikan pada kepemimpinan,
+          manajemen acara, organisasi, dan pengembangan diri. Saya senang mengubah ide menjadi kegiatan
+          yang terstruktur melalui kolaborasi, komunikasi, dan eksekusi menggunakan cara berpikir dan algoritma yang
+          baik. Saya menguasai bidang yang berkaitan dengan organisasi dan pengembangan diri, khususnya dalam aspek
+          manajerial, komunikasi, dan
+          leadership. Memiliki pengalaman dalam perencanaan dan pelaksanaan acara serta pengalaman memimpin
+          organisasi sebagai koordinator, juga memiliki kemampuan public speaking sebagai Master of Ceremony dan
+          komunikasi yang baik dalam membangun relasi dengan berbagai pihak.
+        </p>
+        <div class="focus-list">
+          <div><span>01</span><strong>Leadership &amp; Team Coordination</strong></div>
+          <div><span>02</span><strong>Public Speaking &amp; Communication</strong></div>
+          <div><span>03</span><strong>Problem Solving &amp; Critical Thinking</strong></div>
         </div>
       </div>
     </section>
@@ -139,28 +138,29 @@
             <p class="section-label">02 / Experience</p>
             <h2 id="experience-title">Experience Built<br />Through <span>Action.</span></h2>
           </div>
-          <p>From rebuilding a student organization to shaping major event flows, each role strengthened how I lead,
-            communicate, and execute.</p>
         </header>
 
         <div class="filter-bar reveal" role="group" aria-label="Filter pengalaman">
           <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">
-            All Experiences
+            All Experience
           </button>
-          <button class="filter-button" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
-          <button class="filter-button" type="button" data-filter="event" aria-pressed="false">Event Management</button>
-          <button class="filter-button" type="button" data-filter="speaking" aria-pressed="false">Public
-            Speaking</button>
+          <button class="filter-button" type="button" data-filter="organization"
+            aria-pressed="false">Organization</button>
+          <button class="filter-button" type="button" data-filter="committee" aria-pressed="false">Committee</button>
+          <button class="filter-button" type="button" data-filter="speaker" aria-pressed="false">Speaker</button>
+          <button class="filter-button" type="button" data-filter="intern" aria-pressed="false">Internship</button>
+          <button class="filter-button" type="button" data-filter="work" aria-pressed="false">Work</button>
           <button class="filter-button" type="button" data-filter="volunteer" aria-pressed="false">Volunteer</button>
-          <span class="result-count" aria-live="polite"><strong>11</strong> entries</span>
+          <span class="result-count" aria-live="polite"><strong>21</strong> entries</span>
         </div>
 
         <div class="experience-list">
 
-          <!-- ==================== LEADERSHIP ==================== -->
+          <!-- ==================== ORGANIZATION (3) ==================== -->
 
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">01</span><time>Aug 2023 — Aug 2024</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="organization">
+            <div class="experience-meta"><span class="index">01</span><time>Agustus 2023 – Agustus
+                2024</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -174,18 +174,18 @@
               <div class="experience-details">
                 <ul>
                   <li>Menghidupkan kembali ekstrakurikuler Bridge SMA yang sempat vakum selama 2 tahun melalui
-                    koordinasi dengan kepala sekolah dan rekrutmen anggota.</li>
-                  <li>Menyusun kegiatan latihan rutin anggota serta menjalin komunikasi dengan pelatih tingkat Kota
-                    Blitar untuk pembinaan lanjutan dan persiapan anggota yang ingin mengikuti perlombaan.</li>
-                  <li>Mengurus perizinan kegiatan bersama pihak sekolah serta mengoordinasikan pengiriman atlet pada 3
-                    perlombaan tingkat nasional selama masa kepengurusan.</li>
+                    koordinasi dengan kepala sekolah, rekrutmen anggota, serta penyusunan kegiatan latihan rutin.</li>
+                  <li>Menjalin komunikasi dengan pelatih tingkat Kota Blitar untuk pembinaan anggota, mengurus perizinan
+                    kegiatan bersama pihak sekolah, serta mengoordinasikan pengiriman atlet pada 3 perlombaan tingkat
+                    nasional.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">02</span><time>Aug 2025 — Feb 2026</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="organization">
+            <div class="experience-meta"><span class="index">02</span><time>Agustus 2025 – Februari
+                2026</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -198,142 +198,69 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Menghimpun, mengelola, dan menyimpan dana kegiatan supporter yang berasal dari donasi wali murid
-                    tim basket dan dance serta sumbangan siswa.</li>
-                  <li>Menyusun perencanaan dan laporan penggunaan dana untuk kebutuhan kegiatan supporter, seperti
-                    perlengkapan bass, snare, flag, koreografi, konsumsi, dan lain-lain.</li>
-                  <li>Berkoordinasi dengan pihak sekolah terkait penyampaian jadwal perlombaan serta pengurusan
-                    transportasi dan kebutuhan keberangkatan, termasuk pemesanan bus dan tiket masuk pertandingan.</li>
+                  <li>Menghimpun dan mengelola dana kegiatan supporter yang berasal dari donasi wali murid tim basket
+                    dan dance serta sumbangan siswa, termasuk menyusun perencanaan dan laporan penggunaan dana.</li>
+                  <li>Mengoordinasikan kebutuhan operasional supporter, mulai dari pengadaan perlengkapan bass, snare,
+                    flag, koreografi, dan konsumsi hingga pengurusan transportasi serta tiket pertandingan bersama pihak
+                    sekolah.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">03</span><time>May 2026</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="organization">
+            <div class="experience-meta"><span class="index">03</span><time>Agustus 2026 – Agustus
+                2028</time><span>Blitar, Jawa
                 Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
-                  <h3>Prom Night</h3><strong>Vice Project Officer</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Prom Night"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Berperan dalam pengambilan keputusan penting terkait pelaksanaan acara, seperti pemilihan venue,
-                    penentuan tanggal, waktu kegiatan, serta berbagai kebutuhan utama untuk menunjang kelancaran acara.
-                  </li>
-                  <li>Menyusun dan mengembangkan konsep acara bersama divisi acara, mengoordinasikan proses evaluasi dan
-                    approval rundown agar pelaksanaan kegiatan berjalan terstruktur dan sesuai rencana.</li>
-                  <li>Menyampaikan informasi dan pendekatan kepada seluruh siswa terkait pelaksanaan Prom Night untuk
-                    meningkatkan antusiasme, partisipasi, dan keterlibatan peserta dalam acara.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">04</span><time>Jan 2026</time><span>Blitar, Jawa
-                Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
-                  <h3>Campus Expo</h3><strong>Vice Project Officer</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Campus Expo"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Melaksanakan rapat evaluasi besar dan rapat koordinasi bersama divisi event untuk memonitor
-                    pembagian jobdesk dan perkembangan perencanaan acara Campus Expo.</li>
-                  <li>Berperan dalam pengambilan keputusan penting terkait pelaksanaan acara, seperti penentuan tamu
-                    undangan, pemilihan sponsor utama, serta proses evaluasi dan approval rundown bersama divisi acara.
-                  </li>
-                  <li>Menjadi pihak yang berkoordinasi secara langsung dengan pihak sekolah mulai dari tahap perencanaan
-                    hingga pelaksanaan hari-H, termasuk pengawasan jalannya acara serta koordinasi kedatangan tamu
-                    undangan dan peserta.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">05</span><time>Sep 2026 — Aug 2028</time><span>Surabaya,
-                Jawa Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
                 <div>
                   <p>Organizational Experience</p>
-                  <h3>Pemandu LKMM FTEIC</h3><strong>Technical Commission</strong>
+                  <h3>Pemandu FTEIC</h3><strong>Technical Commission</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Pemandu LKMM FTEIC"><span></span><span></span></button>
+                  aria-label="Lihat detail Pemandu FTEIC"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Coming soon.</li>
+                  <li>Menjadi pemateri bagi mahasiswa baru dengan menyampaikan materi mengenai literasi finansial dan
+                    kesalahan berpikir (logical fallacy) sebagai bekal dalam meningkatkan pemahaman serta kemampuan
+                    berpikir kritis.</li>
+                  <li>Mengawasi kelancaran dan ketepatan rundown pada salah satu sub-area dan bertugas mengoordinasikan
+                    distribusi konsumsi kepada seluruh peserta agar berjalan dengan tepat dan tercatat dengan baik.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">06</span><time>Jan 2026</time><span>Blitar, Jawa
+          <!-- ==================== COMMITTEE (8) ==================== -->
+
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">04</span><time>November 2023</time><span>Batu, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
                 <div>
                   <p>Committee Experience</p>
-                  <h3>INI LHO ITS! 2026 x Formabaya</h3><strong>Staff Ahli Divisi Event</strong>
+                  <h3>Bridge Walikota Cup</h3><strong>Staff Divisi Event</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail INI LHO ITS! 2026"><span></span><span></span></button>
+                  aria-label="Lihat detail Bridge Walikota Cup"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Menghadiri koordinasi rapat bersama BPH dan Divisi Event sebagai bagian dari tim perencana utama
-                    dalam pelaksanaan acara INI LHO ITS! 2026 x Formabaya, termasuk melakukan pembagian dan monitoring
-                    jobdesk staff agar seluruh persiapan berjalan terstruktur dan sesuai target pelaksanaan.</li>
-                  <li>Menjadi pihak penghubung antar divisi dalam pelaksanaan acara, termasuk melakukan koordinasi dan
-                    penyampaian kebutuhan kepada divisi lain untuk menunjang kelancaran event.</li>
-                  <li>Bertugas sebagai Master of Ceremony pada hari pelaksanaan acara untuk memandu jalannya kegiatan,
-                    menyampaikan susunan acara, serta membangun interaksi dengan tamu undangan, pemateri talkshow, dan
-                    peserta.</li>
+                  <li>Mendapatkan undangan sebagai volunteer Divisi Event untuk mengawasi jalannya acara agar sesuai
+                    dengan rundown serta membantu pengambilan keputusan apabila diperlukan penyesuaian selama kegiatan
+                    berlangsung.</li>
+                  <li>Berperan sebagai koordinator lapangan dengan melakukan monitoring kondisi acara, melaporkan
+                    kendala, dan membantu penanganan masalah selama pelaksanaan kegiatan.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="leadership">
-            <div class="experience-meta"><span class="index">07</span><time>Jan 2027</time><span>Blitar, Jawa
-                Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
-                  <h3>INI LHO ITS! 2027 x Formabaya</h3><strong>Vice Project Officer</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail INI LHO ITS! 2027 x Formabaya"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Coming soon.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- ==================== EVENT MANAGEMENT ==================== -->
-
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">01</span><time>May 2026</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">05</span><time>Mei 2026</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -346,20 +273,17 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Berperan dalam pengambilan keputusan penting terkait pelaksanaan acara, seperti pemilihan venue,
-                    penentuan tanggal, waktu kegiatan, serta berbagai kebutuhan utama untuk menunjang kelancaran acara.
-                  </li>
-                  <li>Menyusun dan mengembangkan konsep acara bersama divisi acara, mengoordinasikan proses evaluasi dan
-                    approval rundown agar pelaksanaan kegiatan berjalan terstruktur dan sesuai rencana.</li>
-                  <li>Menyampaikan informasi dan pendekatan kepada seluruh siswa terkait pelaksanaan Prom Night untuk
-                    meningkatkan antusiasme, partisipasi, dan keterlibatan peserta dalam acara.</li>
+                  <li>Berperan dalam pengambilan keputusan utama terkait pelaksanaan acara, meliputi pemilihan venue,
+                    penentuan tanggal dan waktu, serta penyusunan konsep kegiatan bersama Divisi Acara.</li>
+                  <li>Mengoordinasikan evaluasi dan persetujuan rundown serta melakukan sosialisasi kepada seluruh siswa
+                    untuk meningkatkan antusiasme dan partisipasi dalam kegiatan.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">02</span><time>Jan 2026</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">06</span><time>Januari 2026</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -372,21 +296,18 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Melaksanakan rapat evaluasi besar dan rapat koordinasi bersama divisi event untuk memonitor
-                    pembagian jobdesk dan perkembangan perencanaan acara Campus Expo.</li>
-                  <li>Berperan dalam pengambilan keputusan penting terkait pelaksanaan acara, seperti penentuan tamu
-                    undangan, pemilihan sponsor utama, serta proses evaluasi dan approval rundown bersama divisi acara.
+                  <li>Mengoordinasikan rapat evaluasi dan perkembangan persiapan bersama seluruh divisi, sekaligus
+                    terlibat dalam pengambilan keputusan terkait tamu undangan, sponsor utama, dan persetujuan rundown.
                   </li>
-                  <li>Menjadi pihak yang berkoordinasi secara langsung dengan pihak sekolah mulai dari tahap perencanaan
-                    hingga pelaksanaan hari-H, termasuk pengawasan jalannya acara serta koordinasi kedatangan tamu
-                    undangan dan peserta.</li>
+                  <li>Menjadi penghubung utama dengan pihak sekolah sejak tahap perencanaan hingga pelaksanaan, termasuk
+                    mengawasi jalannya acara serta mengoordinasikan kedatangan tamu undangan dan peserta.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">03</span><time>Jan 2026</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">07</span><time>Januari 2026</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -395,25 +316,22 @@
                   <h3>INI LHO ITS! 2026 x Formabaya</h3><strong>Staff Ahli Divisi Event</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail INI LHO ITS! 2026"><span></span><span></span></button>
+                  aria-label="Lihat detail INI LHO ITS! 2026 x Formabaya"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Menghadiri koordinasi rapat bersama BPH dan Divisi Event sebagai bagian dari tim perencana utama
-                    dalam pelaksanaan acara INI LHO ITS! 2026 x Formabaya, termasuk melakukan pembagian dan monitoring
-                    jobdesk staff agar seluruh persiapan berjalan terstruktur dan sesuai target pelaksanaan.</li>
-                  <li>Menjadi pihak penghubung antar divisi dalam pelaksanaan acara, termasuk melakukan koordinasi dan
-                    penyampaian kebutuhan kepada divisi lain untuk menunjang kelancaran event.</li>
-                  <li>Bertugas sebagai Master of Ceremony pada hari pelaksanaan acara untuk memandu jalannya kegiatan,
-                    menyampaikan susunan acara, serta membangun interaksi dengan tamu undangan, pemateri talkshow, dan
+                  <li>Terlibat dalam koordinasi bersama BPH dan Divisi Event sebagai tim perencana utama, termasuk
+                    pembagian serta monitoring jobdesk staff untuk memastikan persiapan berjalan sesuai target.</li>
+                  <li>Menjadi penghubung antar divisi dalam memenuhi kebutuhan acara serta bertugas sebagai Master of
+                    Ceremony (MC) untuk memandu kegiatan dan membangun interaksi dengan tamu undangan, pemateri, serta
                     peserta.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">04</span><time>Aug 2026</time><span>Surabaya, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">08</span><time>Agustus 2026</time><span>Surabaya, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -426,23 +344,17 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Mengonsep dan menyusun keseluruhan alur, teknis, serta ide pelaksanaan sesi Opening dan Closing
-                    OKKBK secara menyeluruh dan menarik, meliputi seluruh rangkaian kegiatan mulai dari seremonial
-                    pembukaan hingga penyambutan mahasiswa baru agar kegiatan berlangsung sistematis dan sesuai konsep
-                    yang telah ditentukan.</li>
-                  <li>Berkoordinasi dengan Badan Pengurus Harian dalam melakukan komunikasi dengan tenaga pendidik
-                    terkait kebutuhan fasilitas yang digunakan selama kegiatan serta koordinasi teknis untuk memastikan
-                    seluruh kebutuhan dan pelaksanaan kegiatan dapat berjalan sesuai rencana.</li>
-                  <li>Menjadi Master of Ceremony pada pelaksanaan OKKBK hari pertama, hari kedua, dan Closing OKKBK
-                    untuk memandu seluruh rangkaian acara serta mengarahkan jalannya kegiatan bagi seluruh mahasiswa
-                    baru Teknik Informatika.</li>
+                  <li>Mengonsep dan menyusun alur serta teknis pelaksanaan sesi Opening dan Closing OKKBK, mulai dari
+                    rangkaian seremonial hingga penyambutan mahasiswa baru agar kegiatan berlangsung sistematis.</li>
+                  <li>Berkoordinasi dengan BPH dan tenaga pendidik terkait kebutuhan fasilitas serta bertugas sebagai
+                    Master of Ceremony (MC) pada hari pertama, kedua, dan Closing OKKBK.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">05</span><time>Sep 2026</time><span>Surabaya, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">09</span><time>September 2026</time><span>Surabaya, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -455,44 +367,43 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Mengonsep dan menyusun keseluruhan alur pelaksanaan acara, mulai dari penentuan tema, penyusunan
-                    teknis, penentuan rute, hingga penyusunan rundown untuk rangkaian fun run 5K dan pemberian donasi
-                    kepada yayasan agar seluruh kegiatan dapat berlangsung secara terstruktur.</li>
-                  <li>Melakukan pencerdasan dan monitoring kepada divisi lain, khususnya dalam hal perizinan, serta
-                    berkoordinasi untuk memastikan seluruh kebutuhan terkait penggunaan venue di lingkungan Institut
-                    Teknologi Sepuluh Nopember, termasuk rute dan fasilitas yang digunakan selama acara, telah siap dan
-                    dapat digunakan dengan aman.</li>
-                  <li>Menjadi Master of Ceremony pada hari pelaksanaan yang memandu keseluruhan rangkaian acara fun run,
-                    mulai dari persiapan flag off, hingga pemberian donasi kepada yayasan, sekaligus memastikan setiap
-                    rangkaian berjalan tepat waktu dan berlangsung secara menarik, meriah, dan menyenangkan bagi
-                    peserta.</li>
+                  <li>Mengonsep dan menyusun rangkaian acara fun run 5K, mulai dari penentuan tema, rute, teknis
+                    pelaksanaan, hingga rundown kegiatan dan pemberian donasi kepada yayasan.</li>
+                  <li>Melakukan monitoring dan koordinasi dengan divisi lain terkait perizinan serta kebutuhan venue dan
+                    fasilitas di lingkungan Institut Teknologi Sepuluh Nopember, sekaligus bertugas sebagai Master of
+                    Ceremony (MC) pada hari pelaksanaan.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">08</span><time>Sep 2026 — Aug 2028</time><span>Surabaya,
-                Jawa Timur</span></div>
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">10</span><time>Oktober 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
                 <div>
-                  <p>Organizational Experience</p>
-                  <h3>Pemandu LKMM FTEIC</h3><strong>Technical Commission</strong>
+                  <p>Committee Experience</p>
+                  <h3>Sahabat Tangguh Bencana</h3><strong>Staff Divisi Event</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Pemandu LKMM FTEIC"><span></span><span></span></button>
+                  aria-label="Lihat detail Sahabat Tangguh Bencana"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Coming soon.</li>
+                  <li>Mengonsep dan menyusun alur dan teknis pelaksanaan kegiatan, termasuk menyusun rundown dan
+                    bertugas sebagai timekeeper bagi pemateri undangan untuk memastikan setiap sesi berjalan sesuai
+                    alokasi waktu.</li>
+                  <li>Menjadi penghubung komunikasi dengan tamu undangan dan pihak eksternal, serta memberikan briefing
+                    dan panduan terkait alokasi waktu, batasan kegiatan, dan informasi teknis lainnya agar mereka
+                    memahami alur pelaksanaan acara.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="experience-item reveal" data-categories="event">
-            <div class="experience-meta"><span class="index">09</span><time>Jan 2027</time><span>Blitar, Jawa
+          <article class="experience-item reveal" data-categories="committee">
+            <div class="experience-meta"><span class="index">11</span><time>Januari 2027</time><span>Blitar, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
@@ -505,147 +416,217 @@
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Coming soon.</li>
+                  <li>Mendampingi Project Officer dalam memimpin dan mengelola keseluruhan kepanitiaan, meliputi
+                    penyusunan struktur organisasi, penetapan timeline dan kontrak kerja, monitoring progres persiapan,
+                    pelaksanaan upgrading, hingga koordinasi penerbitan sertifikat.</li>
+                  <li>Memimpin koordinasi lintas divisi, mengawasi kinerja kepala divisi, serta mengambil keputusan
+                    strategis terkait pelaksanaan acara. Bertindak sebagai representasi utama kepanitiaan dalam menjalin
+                    komunikasi dan koordinasi dengan pihak eksternal.</li>
                 </ul>
               </div>
             </div>
           </article>
 
+          <!-- ==================== SPEAKER (7) ==================== -->
 
-          <!-- ==================== PUBLIC SPEAKING ==================== -->
-
-          <article class="experience-item reveal" data-categories="speaking">
-            <div class="experience-meta"><span class="index">01</span><time>Nov 2026</time><span>Surabaya, Jawa
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">12</span><time>Januari 2026</time><span>Surabaya, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
                 <div>
-                  <p>Committee Experience</p>
-                  <h3>Seminar BST Shematics</h3><strong>Master of Ceremony</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Seminar BST Shematics"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Coming soon.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="speaking">
-            <div class="experience-meta"><span class="index">02</span><time>Sep 2026</time><span>Surabaya, Jawa
-                Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
-                  <h3>TCharity Run</h3><strong>Master of Ceremony</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail TCharity Run"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Menjadi Master of Ceremony pada hari pelaksanaan yang memandu keseluruhan rangkaian acara fun run,
-                    mulai dari persiapan flag off hingga pemberian donasi kepada yayasan.</li>
-                  <li>Memandu jalannya kegiatan sekaligus memastikan setiap rangkaian berjalan tepat waktu dan
-                    berlangsung secara menarik, meriah, dan menyenangkan bagi peserta.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="speaking">
-            <div class="experience-meta"><span class="index">03</span><time>Aug 2026</time><span>Surabaya, Jawa
-                Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
-                  <h3>OKKBK Teknik Informatika</h3><strong>Master of Ceremony</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail OKKBK Teknik Informatika"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Menjadi Master of Ceremony pada pelaksanaan OKKBK hari pertama, hari kedua, dan Closing OKKBK
-                    untuk memandu seluruh rangkaian acara.</li>
-                  <li>Mengarahkan jalannya kegiatan bagi seluruh mahasiswa baru Teknik Informatika sesuai susunan acara
-                    yang telah ditentukan.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="speaking">
-            <div class="experience-meta"><span class="index">04</span><time>Jan 2026</time><span>Blitar, Jawa
-                Timur</span></div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Committee Experience</p>
+                  <p>Speaker Experience</p>
                   <h3>INI LHO ITS! 2026 x Formabaya</h3><strong>Master of Ceremony</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail INI LHO ITS! 2026"><span></span><span></span></button>
+                  aria-label="Lihat detail INI LHO ITS! 2026 x Formabaya"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Bertugas sebagai Master of Ceremony pada hari pelaksanaan acara untuk memandu jalannya kegiatan
-                    dan menyampaikan susunan acara.</li>
-                  <li>Membangun interaksi dengan tamu undangan, pemateri talkshow, dan peserta untuk mendukung
-                    kelancaran pelaksanaan acara.</li>
+                  <li>Master of Ceremony Talkshow Sepuluh Nopember INI LHO ITS! 2026.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-
-          <!-- ==================== VOLUNTEER ==================== -->
-
-          <article class="experience-item reveal" data-categories="volunteer">
-            <div class="experience-meta"><span class="index">01</span><time>Nov 2023</time><span>Batu, Jawa Timur</span>
-            </div>
-            <div class="experience-main">
-              <div class="experience-top">
-                <div>
-                  <p>Volunteer Experience</p>
-                  <h3>Bridge Walikota Cup 2023</h3><strong>Divisi Event</strong>
-                </div>
-                <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Bridge Walikota Cup"><span></span><span></span></button>
-              </div>
-              <div class="experience-details">
-                <ul>
-                  <li>Mendapatkan undangan sebagai volunteer divisi event untuk mengawasi jalannya acara agar tetap
-                    sesuai dengan rundown, serta membantu pengambilan keputusan terkait penyesuaian rundown pada hari
-                    pelaksanaan apabila diperlukan.</li>
-                  <li>Berperan sebagai koordinator lapangan saat hari pelaksanaan dengan tugas melakukan monitoring
-                    kondisi acara, melaporkan kendala di lapangan, dan membantu penanganan masalah agar kegiatan tetap
-                    berjalan lancar.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="experience-item reveal" data-categories="volunteer">
-            <div class="experience-meta"><span class="index">02</span><time>Dec 2026</time><span>Surabaya, Jawa
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">13</span><time>Agustus 2026</time><span>Surabaya, Jawa
                 Timur</span></div>
             <div class="experience-main">
               <div class="experience-top">
                 <div>
-                  <p>Volunteer Experience</p>
-                  <h3>Sahabat Tangguh Bencana 2026</h3><strong>Divisi Event</strong>
+                  <p>Speaker Experience</p>
+                  <h3>OKKBK TC 2026</h3><strong>Master of Ceremony</strong>
                 </div>
                 <button class="expand-button" type="button" aria-expanded="false"
-                  aria-label="Lihat detail Sahabat Tangguh Bencana 2026"><span></span><span></span></button>
+                  aria-label="Lihat detail OKKBK TC 2026"><span></span><span></span></button>
               </div>
               <div class="experience-details">
                 <ul>
-                  <li>Coming soon.</li>
+                  <li>Master of Ceremony Opening, Main Event, dan Closing OKKBK TC 26.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">14</span><time>September 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Speaker Experience</p>
+                  <h3>TCharity Run 2026</h3><strong>Master of Ceremony</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail TCharity Run 2026"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Master of Ceremony Event TCharity Run 2026.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">15</span><time>Oktober 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Speaker Experience</p>
+                  <h3>SW 134 HMTC 2026</h3><strong>Master of Ceremony</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail SW 134 HMTC 2026"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Master of Ceremony Event SW 134 HMTC 2026.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">16</span><time>Oktober 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Speaker Experience</p>
+                  <h3>Schematics BST Seminar 2026</h3><strong>Master of Ceremony</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Schematics BST Seminar 2026"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Master of Ceremony Seminar BST Schematics 2026.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">17</span><time>Oktober 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Speaker Experience</p>
+                  <h3>Schematics REEVA Open House TC 2026</h3><strong>Master of Ceremony</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Schematics REEVA Open House TC 2026"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Master of Ceremony Open House TC REEVA Schematics 2026.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-item reveal" data-categories="speaker">
+            <div class="experience-meta"><span class="index">18</span><time>November 2026</time><span>Surabaya, Jawa
+                Timur</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Speaker Experience</p>
+                  <h3>Pemandu LKMM Pra-TD FTEIC 2026</h3><strong>Speaker</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Pemandu LKMM Pra-TD FTEIC 2026"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Pemateri dalam materi Logical Fallacy dan Financial Literacy.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== INTERN (1) ==================== -->
+
+          <article class="experience-item reveal" data-categories="intern">
+            <div class="experience-meta"><span class="index">19</span><time>—</time><span>—</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Internship Experience</p>
+                  <h3>Coming Soon</h3><strong>Intern</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Internship Experience"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Coming Soon</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== WORK (1) ==================== -->
+
+          <article class="experience-item reveal" data-categories="work">
+            <div class="experience-meta"><span class="index">20</span><time>—</time><span>—</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Work Experience</p>
+                  <h3>Coming Soon</h3><strong>Work</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Work Experience"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Coming Soon</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== VOLUNTEER (1) ==================== -->
+
+          <article class="experience-item reveal" data-categories="volunteer">
+            <div class="experience-meta"><span class="index">21</span><time>—</time><span>—</span></div>
+            <div class="experience-main">
+              <div class="experience-top">
+                <div>
+                  <p>Volunteer Experience</p>
+                  <h3>Coming Soon</h3><strong>Volunteer</strong>
+                </div>
+                <button class="expand-button" type="button" aria-expanded="false"
+                  aria-label="Lihat detail Volunteer Experience"><span></span><span></span></button>
+              </div>
+              <div class="experience-details">
+                <ul>
+                  <li>Coming Soon</li>
                 </ul>
               </div>
             </div>
@@ -681,16 +662,27 @@
     </section>
 
     <section class="achievement section-track" id="achievements" aria-labelledby="achievement-title">
-      <div class="container reveal">
-        <p class="section-label light">04 / Achievements</p>
-        <div class="achievement-grid">
-          <div class="achievement-number">03<span>RD</span></div>
-          <div>
-            <p class="achievement-kicker">Featured Achievement · November 2023</p>
-            <h2 id="achievement-title">Juara 3 Beregu<br />Kejuaraan Provinsi<br />Jawa Timur<br /><span>Bridge
-                2023</span></h2>
-            <p class="achievement-organizer">Pemerintah Kota Batu dan GABSI Jawa Timur</p>
-          </div>
+      <div class="container">
+        <p class="section-label light reveal">04 / Achievements</p>
+        <div class="achievement-list">
+          <article class="achievement-grid reveal">
+            <div class="achievement-number">03<span>RD</span></div>
+            <div>
+              <p class="achievement-kicker">Featured Achievement · November 2023</p>
+              <h2 id="achievement-title">Juara 3 Beregu<br />Kejuaraan Provinsi<br />Jawa Timur<br /><span>Bridge
+                  2023</span></h2>
+              <p class="achievement-organizer">Pemerintah Kota Batu dan GABSI Jawa Timur</p>
+            </div>
+          </article>
+
+          <article class="achievement-grid achievement-grid--alt reveal">
+            <div>
+              <p class="achievement-kicker">Featured Achievement · Oktober 2026</p>
+              <h2 class="achievement-heading">Juara 2 Beregu<br />Turnamen<br /><span>ITS Challenge 2026</span></h2>
+              <p class="achievement-organizer">UKM Bridge ITS dan GABSI Jawa Timur</p>
+            </div>
+            <div class="achievement-number achievement-number--alt">02<span>ND</span></div>
+          </article>
         </div>
       </div>
     </section>
@@ -705,14 +697,15 @@
           <div class="skill-group reveal">
             <p class="group-label">Technical Skills</p>
             <div class="skill-row"><span>01</span><strong>Microsoft Office</strong><small>Word, Excel,
-                PowerPoint, Power BI</small></div>
-            <div class="skill-row"><span>02</span><strong>Database Management</strong><small>MySQL, SQL Queries,
-                Database Design</small></div>
-            <div class="skill-row"><span>03</span><strong>Web Development</strong><small>HTML, CSS, JS, Hosting,
-                Deployment</small>
+                PowerPoint</small></div>
+            <div class="skill-row"><span>02</span><strong>AI Tools</strong><small>Prompt Design, AI Optimization</small>
             </div>
-            <div class="skill-row"><span>04</span><strong>AI Tools</strong><small>Prompt Design, Generative AI,
-                Optimization </small></div>
+            <div class="skill-row"><span>03</span><strong>Web Development</strong><small>Frontend, API, Hosting</small>
+            </div>
+            <div class="skill-row"><span>04</span><strong>Software Development</strong><small>SDLC, Product
+                Requirements</small></div>
+            <div class="skill-row"><span>05</span><strong>Data Management</strong><small>Database Design, Data
+                Analysis</small></div>
           </div>
           <div class="skill-group reveal">
             <p class="group-label">Languages</p>
@@ -788,15 +781,110 @@
       </div>
     </section>
 
+    <section class="section portfolio section-track" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <header class="section-heading portfolio-heading reveal">
+          <div>
+            <p class="section-label">06 / The Informatics Side</p>
+            <h2 id="portfolio-title">Learning to Build.<br />Building to <span>Learn.</span></h2>
+          </div>
+          <div class="portfolio-heading-aside">
+            <p>Exploring code in an efficient and optimal way. Full details live on GitHub.</p>
+            <a class="mindset-github" href="https://github.com/fckviann" target="_blank" rel="noreferrer">
+              <svg class="github-mark" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+                fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span><strong>My code, My Representation</strong><small>Explore my repositories on GitHub.</small></span>
+              <span class="mindset-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="portfolio-carousel reveal" data-portfolio-carousel role="region" aria-roledescription="carousel"
+          aria-label="Portfolio projects">
+          <div class="carousel-stage">
+            <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous slide" data-carousel-prev>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+
+            <div class="portfolio-viewport" data-carousel-viewport>
+              <div class="portfolio-track" data-carousel-track></div>
+            </div>
+
+            <button class="carousel-arrow carousel-next" type="button" aria-label="Next slide" data-carousel-next>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-footer">
+            <div class="carousel-mobile-controls">
+              <button class="carousel-arrow carousel-arrow-mobile" type="button" aria-label="Previous slide"
+                data-carousel-prev>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <div class="carousel-indicators" data-carousel-indicators aria-hidden="true"></div>
+              <button class="carousel-arrow carousel-arrow-mobile" type="button" aria-label="Next slide"
+                data-carousel-next>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-carousel-status></p>
+          </div>
+        </div>
+
+        <div class="portfolio-mindset-strip reveal">
+          <article class="mindset-panel">
+            <svg class="mindset-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+              <line x1="14" y1="4" x2="10" y2="20"></line>
+            </svg>
+            <div>
+              <p class="group-label">Currently Learning</p>
+              <h3>Optimization &amp; Efficiency.</h3>
+              <p>Prompt engineering, Reverse engineering.</p>
+            </div>
+          </article>
+
+          <article class="mindset-panel">
+            <svg class="mindset-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"></path>
+              <path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"></path>
+            </svg>
+            <div>
+              <p class="group-label">Building &amp; Experimenting</p>
+              <h3>Maximize AI Tools</h3>
+              <p>Practising through projects, problem solving, and requirement analysis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="contact section-track" id="contact" aria-labelledby="contact-title">
       <div class="container contact-inner">
         <div class="reveal">
-          <p class="section-label light">06 / Let's Connect</p>
+          <p class="section-label light">07 / Let's Connect</p>
           <h2 id="contact-title">Have an Idea?<br />Let's Make It <span>Happen.</span></h2>
         </div>
         <div class="contact-content reveal">
-          <p>Terbuka untuk membangun relasi, berkolaborasi, dan mengambil kesempatan baru untuk terus belajar dan
-            berkembang.</p>
+          <p>Terbuka untuk membangun relasi, berkolaborasi, dan mengambil kesempatan baru.</p>
           <div class="contact-actions">
             <a class="button button-cyan" href="mailto:mviann02@gmail.com">
               <svg class="contact-brand-icon gmail-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
@@ -862,58 +950,9 @@
     </section>
   </main>
 
-  <footer class="footer" id="informatics-mindset">
-    <section class="informatics-mindset container" aria-labelledby="mindset-title">
-      <div class="mindset-copy reveal">
-        <p class="section-label">07 / The Informatics</p>
-        <h2 id="mindset-title">Learning to Build.<br />Building to <span>Learn.</span></h2>
-        <p class="mindset-intro">Exploring code in efficient and optimal way with AI Tools & Prompt - Always make it
-          simple.</p>
-        <a class="button button-primary" href="https://github.com/fckviann" target="_blank" rel="noreferrer">
-          Explore My GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="mindset-panels reveal reveal-delay">
-        <article class="mindset-panel">
-          <!-- Icon Code/Tag SVG -->
-          <svg class="mindset-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-            <line x1="14" y1="4" x2="10" y2="20"></line>
-          </svg>
-          <div>
-            <p class="group-label">Currently Learning</p>
-            <h3>Optimalization & Efficiency.</h3>
-            <p>Prompt engineering, Reverse engineering.</p>
-          </div>
-        </article>
-
-        <article class="mindset-panel">
-          <!-- Icon Braces SVG -->
-          <svg class="mindset-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"></path>
-            <path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"></path>
-          </svg>
-          <div>
-            <p class="group-label">Building &amp; Experimenting</p>
-            <h3>Maximize AI Tools Use</h3>
-            <p>Practising through projects, problem solving, and algorithms.</p>
-          </div>
-        </article>
-        <a class="mindset-github" href="https://github.com/" target="_blank" rel="noreferrer">
-          <svg class="github-mark" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-          <span><strong>My code, My Representation</strong><small>Explore my repositories on GitHub.</small></span>
-          <span class="mindset-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
+  <footer class="footer footer-compact">
     <div class="container footer-bottom"><span>© <span id="year"></span> FZLVIAN · Informatics Engineering Student at
-        ITS</span><a href="#home">Back to top ↑</a></div>
+        ITS</span></div>
   </footer>
 
   <button class="back-to-top" type="button" aria-label="Kembali ke atas">↑</button>

@@ -1,5 +1,8 @@
 
+import { initPortfolioCarousel } from "./portfolio-carousel.js";
+
 document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("is-ready");
   // ==========================================
   // 1. SELECT ELEMENTS
   // ==========================================
@@ -21,10 +24,40 @@ document.addEventListener("DOMContentLoaded", () => {
     "#nav-panel, .nav-panel, .nav-links, .nav-menu, #nav-menu"
   );
 
+  const profileImage = document.querySelector(".portrait-image");
+  const profileFallback = document.querySelector(".portrait-fallback");
+
+  if (profileImage && profileFallback) {
+    const showProfileFallback = () => {
+      profileImage.hidden = true;
+      profileFallback.classList.add("is-visible");
+    };
+
+    profileImage.addEventListener("error", showProfileFallback, { once: true });
+    if (profileImage.complete && profileImage.naturalWidth === 0) {
+      showProfileFallback();
+    }
+  }
+
+  const cvLink = document.querySelector(".cv-link[aria-disabled='true']");
+  const cvNotice = document.querySelector(".cv-notice");
+
+  cvLink?.addEventListener("click", (event) => {
+    event.preventDefault();
+    cvNotice?.classList.add("show");
+    window.setTimeout(() => cvNotice?.classList.remove("show"), 3200);
+  });
+
   // ==========================================
   // 2. SCROLL PROGRESS, HEADER, BACK TO TOP
   // ==========================================
-  function handleScroll() {
+  let lastNavMix = -1;
+  let updateActiveNavByEdge = null;
+  let scrollFramePending = false;
+
+  function applyScrollState() {
+    scrollFramePending = false;
+
     const scrollTop =
       window.scrollY || document.documentElement.scrollTop;
 
@@ -46,19 +79,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (header) {
-      header.classList.toggle("scrolled", scrollTop > 50);
+      const navMix = Math.min(1, Math.max(0, scrollTop / 180));
+      const roundedMix = Math.round(navMix * 1000) / 1000;
+
+      if (roundedMix !== lastNavMix) {
+        lastNavMix = roundedMix;
+        header.style.setProperty("--nav-scroll", String(roundedMix));
+      }
+
+      header.classList.toggle("scrolled", scrollTop > 24);
     }
 
     if (backToTop) {
       backToTop.classList.toggle("visible", scrollTop > 400);
     }
+
+    if (typeof updateActiveNavByEdge === "function") {
+      updateActiveNavByEdge(scrollTop, scrollHeight);
+    }
+  }
+
+  function handleScroll() {
+    if (scrollFramePending) return;
+    scrollFramePending = true;
+    requestAnimationFrame(applyScrollState);
   }
 
   window.addEventListener("scroll", handleScroll, {
     passive: true
   });
 
-  handleScroll();
+  applyScrollState();
 
   if (backToTop) {
     backToTop.addEventListener("click", (event) => {
@@ -83,6 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
       menuToggle.classList.remove("active");
       menuToggle.setAttribute("aria-expanded", "false");
     }
+
+    document.body.classList.remove("menu-open");
   }
 
   if (menuToggle && navMenu) {
@@ -92,38 +145,56 @@ document.addEventListener("DOMContentLoaded", () => {
       navMenu.classList.toggle("active", isOpen);
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.classList.toggle("menu-open", isOpen);
     });
 
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navMenu.classList.contains("active")) {
+        closeMobileMenu();
+        menuToggle.focus();
+      }
     });
   }
 
   // ==========================================
   // 4. SMOOTH SCROLLING
   // ==========================================
+  function scrollToSection(targetId) {
+    if (!targetId || targetId === "#") return false;
+
+    const target = document.getElementById(
+      targetId.startsWith("#") ? targetId.slice(1) : targetId
+    );
+
+    if (!target) return false;
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    closeMobileMenu();
+    return true;
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const targetId = link.getAttribute("href");
 
-      if (!targetId || targetId === "#") return;
-
-      const target = document.getElementById(
-        targetId.slice(1)
-      );
-
-      if (!target) return;
-
-      event.preventDefault();
-
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
-      closeMobileMenu();
+      if (scrollToSection(targetId)) {
+        event.preventDefault();
+      }
     });
   });
+
+  // ==========================================
+  // 4B. PORTFOLIO CAROUSEL (SECTION 06)
+  // ==========================================
+  initPortfolioCarousel(scrollToSection);
 
   // ==========================================
   // 5. REVEAL ANIMATIONS
@@ -245,9 +316,13 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-expanded", "false");
     }
 
-    button.addEventListener("click", (event) => {
+    const trigger = item.querySelector(".experience-top") || button;
+
+    trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
+
+      if (item.classList.contains("filtered-out")) return;
 
       const isOpen = item.classList.contains("active");
 
@@ -293,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".result-count strong, .result-count"
   );
 
-  function applyExperienceFilter(filter) {
+  function applyExperienceFilter(filter, revealMatched = false) {
     let visibleCount = 0;
     const seenExperiences = new Set();
 
@@ -310,8 +385,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const date = item.querySelector("time");
 
       const experienceKey = [
+        categories.join(","),
         title?.textContent.trim().toLowerCase() || "",
-        date?.textContent.trim() || ""
+        role?.textContent.trim().toLowerCase() || "",
+        date?.textContent.trim().toLowerCase() || ""
       ].join("|");
 
       let shouldShow = false;
@@ -329,6 +406,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (shouldShow) {
         item.style.display = "";
         item.classList.remove("filtered-out");
+        item.removeAttribute("aria-hidden");
+        if (revealMatched || filter !== "all") {
+          item.classList.add("visible");
+        }
 
         const index = item.querySelector(".index");
 
@@ -340,14 +421,24 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         closeExperience(item);
         item.classList.add("filtered-out");
+        item.setAttribute("aria-hidden", "true");
         item.style.display = "none";
       }
-    }); // <-- PERBAIKAN 1: Menutup perulangan experienceItems.forEach dengan benar di sini
+    });
 
     if (resultCount) {
       resultCount.textContent = String(visibleCount);
+      const countWrapper = resultCount.closest(".result-count");
+      if (countWrapper && countWrapper !== resultCount) {
+        const labelNode = Array.from(countWrapper.childNodes).find(
+          (node) => node.nodeType === Node.TEXT_NODE
+        );
+        if (labelNode) {
+          labelNode.textContent = visibleCount === 1 ? " entry" : " entries";
+        }
+      }
     }
-  } // <-- PERBAIKAN 2: Menutup fungsi applyExperienceFilter dengan benar di sini
+  }
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -363,7 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
       });
 
-      applyExperienceFilter(filter);
+      applyExperienceFilter(filter, true);
     });
   });
 
@@ -387,11 +478,69 @@ document.addEventListener("DOMContentLoaded", () => {
     applyExperienceFilter(initialFilter);
   }
   // ==========================================
-  // 8. NAVBAR SCROLL SPY
+  // 8. NAVBAR SCROLL SPY & SLIDING INDICATOR
   // ==========================================
   const navLinks = Array.from(
     document.querySelectorAll(".nav-panel .nav-link")
   );
+  const navIndicator = navMenu?.querySelector(".nav-active-indicator");
+
+  function syncNavIndicator(instant = false) {
+    if (!navMenu || !navIndicator) return;
+
+    const activeLink =
+      navLinks.find((link) => link.classList.contains("active")) ||
+      navLinks[0];
+
+    if (!activeLink) return;
+
+    if (instant) {
+      navIndicator.classList.add("is-instant");
+    }
+
+    const x = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+
+    navMenu.style.setProperty("--nav-ind-x", `${x}px`);
+    navMenu.style.setProperty("--nav-ind-w", `${width}px`);
+    navIndicator.classList.toggle("is-ready", width > 0);
+
+    if (instant) {
+      void navIndicator.offsetWidth;
+      navIndicator.classList.remove("is-instant");
+    }
+  }
+
+  function setActiveNavLink(sectionId) {
+    if (!sectionId) return;
+
+    let changed = false;
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${sectionId}`;
+      if (link.classList.contains("active") !== isActive) {
+        changed = true;
+      }
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (changed) {
+      syncNavIndicator(false);
+    }
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#") && href.length > 1) {
+        setActiveNavLink(href.slice(1));
+      }
+    });
+  });
 
   const targetSections = navLinks
     .map((link) => {
@@ -403,6 +552,19 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .filter(Boolean);
 
+  if (targetSections.length > 0) {
+    const firstSectionId = targetSections[0].id;
+    const lastSectionId = targetSections[targetSections.length - 1].id;
+
+    updateActiveNavByEdge = (scrollTop, scrollHeight) => {
+      if (scrollTop < 60) {
+        setActiveNavLink(firstSectionId);
+      } else if (scrollHeight > 0 && scrollTop >= scrollHeight - 24) {
+        setActiveNavLink(lastSectionId);
+      }
+    };
+  }
+
   if (
     targetSections.length > 0 &&
     "IntersectionObserver" in window
@@ -411,15 +573,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-
-          const currentId = entry.target.id;
-
-          navLinks.forEach((link) => {
-            const isActive =
-              link.getAttribute("href") === `#${currentId}`;
-
-            link.classList.toggle("active", isActive);
-          });
+          setActiveNavLink(entry.target.id);
         });
       },
       {
@@ -432,6 +586,18 @@ document.addEventListener("DOMContentLoaded", () => {
       sectionObserver.observe(section);
     });
   }
+
+  if (navMenu && "ResizeObserver" in window) {
+    const navResizeObserver = new ResizeObserver(() => {
+      syncNavIndicator(true);
+    });
+    navResizeObserver.observe(navMenu);
+  } else {
+    window.addEventListener("resize", () => syncNavIndicator(true));
+  }
+
+  requestAnimationFrame(() => syncNavIndicator(true));
+  document.fonts?.ready?.then(() => syncNavIndicator(true));
 
   // ==========================================
   // 9. CURRENT YEAR
@@ -475,10 +641,20 @@ document.addEventListener("DOMContentLoaded", () => {
       portraitStage.style.removeProperty("--tilt-x");
       portraitStage.style.removeProperty("--tilt-y");
     });
+
+    document.querySelectorAll(
+      ".experience-item, .education-item, .skill-row, .mindset-panel, .achievement-grid, .contact-details > div"
+    ).forEach((item) => {
+      item.addEventListener("pointermove", (event) => {
+        const bounds = item.getBoundingClientRect();
+        item.style.setProperty("--local-x", `${event.clientX - bounds.left}px`);
+        item.style.setProperty("--local-y", `${event.clientY - bounds.top}px`);
+      });
+    });
   }
 
   if (!finePointer.matches) {
-    document.querySelectorAll(".skill-row, .mindset-panel").forEach((item) => {
+    document.querySelectorAll(".education-item, .skill-row, .mindset-panel").forEach((item) => {
       item.addEventListener("click", () => {
         item.classList.toggle("is-active");
       });
