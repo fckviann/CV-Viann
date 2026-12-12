@@ -39,15 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  const cvLink = document.querySelector(".cv-link[aria-disabled='true']");
-  const cvNotice = document.querySelector(".cv-notice");
-
-  cvLink?.addEventListener("click", (event) => {
-    event.preventDefault();
-    cvNotice?.classList.add("show");
-    window.setTimeout(() => cvNotice?.classList.remove("show"), 3200);
-  });
-
   // ==========================================
   // 2. SCROLL PROGRESS, HEADER, BACK TO TOP
   // ==========================================
@@ -373,6 +364,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const seenExperiences = new Set();
 
     experienceItems.forEach((item) => {
+      const isVisible =
+        (item.getAttribute("data-visible") || "true").trim().toLowerCase() !== "false";
+
       const categories = (
         item.getAttribute("data-categories") || ""
       )
@@ -393,7 +387,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let shouldShow = false;
 
-      if (filter === "all") {
+      if (!isVisible) {
+        shouldShow = false;
+      } else if (filter === "all") {
         shouldShow = !seenExperiences.has(experienceKey);
 
         if (shouldShow) {
@@ -483,16 +479,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = Array.from(
     document.querySelectorAll(".nav-panel .nav-link")
   );
+  const navCta = navMenu?.querySelector(".nav-cta");
   const navIndicator = navMenu?.querySelector(".nav-active-indicator");
 
   function syncNavIndicator(instant = false) {
     if (!navMenu || !navIndicator) return;
 
-    const activeLink =
-      navLinks.find((link) => link.classList.contains("active")) ||
-      navLinks[0];
+    const activeLink = navLinks.find((link) => link.classList.contains("active"));
 
-    if (!activeLink) return;
+    if (!activeLink) {
+      navIndicator.classList.remove("is-ready");
+      return;
+    }
 
     if (instant) {
       navIndicator.classList.add("is-instant");
@@ -528,6 +526,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    if (navCta) {
+      const isContact = sectionId === "contact";
+      if (navCta.classList.contains("active") !== isContact) {
+        changed = true;
+      }
+      navCta.classList.toggle("active", isContact);
+      if (isContact) {
+        navCta.setAttribute("aria-current", "page");
+      } else {
+        navCta.removeAttribute("aria-current");
+      }
+    }
+
     if (changed) {
       syncNavIndicator(false);
     }
@@ -542,15 +553,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const targetSections = navLinks
-    .map((link) => {
+  navCta?.addEventListener("click", () => {
+    setActiveNavLink("contact");
+  });
+
+  const targetSections = [
+    ...navLinks.map((link) => {
       const href = link.getAttribute("href");
-
       if (!href || !href.startsWith("#")) return null;
-
       return document.getElementById(href.slice(1));
-    })
-    .filter(Boolean);
+    }),
+    document.getElementById("contact")
+  ].filter(Boolean);
 
   if (targetSections.length > 0) {
     const firstSectionId = targetSections[0].id;

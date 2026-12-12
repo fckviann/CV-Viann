@@ -150,8 +150,21 @@ export function initPortfolioCarousel(scrollToSection) {
     update();
   };
 
-  previousButtons.forEach((button) => button.addEventListener("click", () => goTo(activeIndex - 1)));
-  nextButtons.forEach((button) => button.addEventListener("click", () => goTo(activeIndex + 1)));
+  previousButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goTo(activeIndex - 1);
+    });
+  });
+
+  nextButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goTo(activeIndex + 1);
+    });
+  });
 
   root.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") goTo(activeIndex - 1);
