@@ -4,11 +4,18 @@ function resolveImageSrc(imagePath = "") {
   const trimmed = String(imagePath || "").trim();
   if (!trimmed) return "";
 
-  if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith("./") || trimmed.startsWith("../")) {
+  if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith("data:")) {
     return trimmed;
   }
 
-  return trimmed.startsWith("/") ? `.${trimmed}` : `./${trimmed}`;
+  const cleanPath = trimmed.replace(/^\.?\/+/, "");
+  const baseUrl = import.meta.env ? import.meta.env.BASE_URL : undefined;
+
+  if (typeof baseUrl === "string") {
+    return `${baseUrl.replace(/\/+$/, "")}/${cleanPath}`;
+  }
+
+  return `./${cleanPath}`;
 }
 
 function escapeHtml(value = "") {
