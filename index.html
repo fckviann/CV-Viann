@@ -71,15 +71,31 @@
         </div>
 
         <div class="portrait-stage reveal reveal-delay" aria-label="Area foto profil">
-          <div class="portrait-frame">
-            <img src="./assets/images/profile.jpeg" alt="Profile Photo" class="portrait-image" />
-            <div class="portrait-fallback" aria-hidden="true">
-              <span class="portrait-fallback-code">FZL / 01</span>
-              <strong>AF</strong>
-              <small>Informatics · Leadership · Ideas</small>
+          <div class="portrait-frame" data-portrait-flip>
+            <div class="portrait-card-3d" data-portrait-rotor>
+              <div class="portrait-face portrait-face-front">
+                <div class="portrait-media">
+                  <img src="./assets/images/profile.jpeg" alt="Profile Photo" class="portrait-image portrait-image-front"
+                    draggable="false" />
+                  <div class="portrait-fallback" aria-hidden="true">
+                    <span class="portrait-fallback-code">FZL / 01</span>
+                    <strong>AF</strong>
+                    <small>Informatics · Leadership · Ideas</small>
+                  </div>
+                </div>
+                <span class="frame-corner frame-corner-a" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-b" aria-hidden="true"></span>
+              </div>
+
+              <div class="portrait-face portrait-face-back" aria-hidden="true">
+                <div class="portrait-media">
+                  <img src="./assets/images/profile-back.jpg" alt="Public Speaking Activity Photo"
+                    class="portrait-image portrait-image-back" draggable="false" decoding="async" />
+                </div>
+                <span class="frame-corner frame-corner-a" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-b" aria-hidden="true"></span>
+              </div>
             </div>
-            <span class="frame-corner frame-corner-a" aria-hidden="true"></span>
-            <span class="frame-corner frame-corner-b" aria-hidden="true"></span>
           </div>
           <span class="shape shape-circle"></span>
           <span class="shape shape-line"></span>

@@ -623,11 +623,332 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 10. RESPONSIVE INTERACTION LAYER
+  // 10. RESPONSIVE INTERACTION LAYER & HERO 3D FLIP
   // ==========================================
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const portraitStage = document.querySelector(".portrait-stage");
+  const portraitFlip = document.querySelector("[data-portrait-flip]");
+  const portraitRotor = document.querySelector("[data-portrait-rotor]");
+
+  if (portraitFlip && portraitRotor) {
+    const frontFace = portraitFlip.querySelector(".portrait-face-front");
+    const backFace = portraitFlip.querySelector(".portrait-face-back");
+    const backImg = portraitFlip.querySelector(".portrait-image-back");
+
+    // Pre-decode back-side portrait early so crossing 90deg never drops a frame.
+    if (backImg && typeof backImg.decode === "function") {
+      backImg.decode().catch(() => {});
+    }
+
+    // Strict completion rule:
+    // Flipping away from the main hero (0deg -> ±180deg) ONLY commits if the user
+    // drags nearly the entire flip (>= 154deg / ~85%+). Halfway (90deg) or incomplete
+    // drags (e.g. 120-145deg) always spring smoothly back to the main hero photo.
+    const COMPLETE_FLIP_TO_BACK_DEG = 154;
+    const RETURN_TO_MAIN_DEG = 72;
+
+    let isBackActive = false;
+    let baseAngle = 0;
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let angleVelocity = 0;
+
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+
+    let activePointerId = null;
+    let dragAxis = null; // null | "x" | "y"
+    let startX = 0;
+    let startY = 0;
+    let dragStartAngle = 0;
+
+    let flipRafId = null;
+    let lastFrameTime = 0;
+
+    const syncFaceAccessibility = () => {
+      frontFace?.setAttribute("aria-hidden", String(isBackActive));
+      backFace?.setAttribute("aria-hidden", String(!isBackActive));
+    };
+
+    const renderRotorTransform = () => {
+      const rad = (currentAngle * Math.PI) / 180;
+      const liftZ = -20 * Math.pow(Math.sin(rad), 2);
+      const totalY = currentAngle + currentTiltX;
+
+      portraitRotor.style.transform =
+        `translate3d(0, 0, ${liftZ.toFixed(2)}px) ` +
+        `rotateX(${currentTiltY.toFixed(3)}deg) ` +
+        `rotateY(${totalY.toFixed(3)}deg)`;
+    };
+
+    const stepFlipPhysics = (now) => {
+      const rawDt = lastFrameTime ? (now - lastFrameTime) / 1000 : 1 / 60;
+      const dt = Math.min(0.032, Math.max(0.001, rawDt));
+      lastFrameTime = now;
+
+      const isActivelyDragging = activePointerId !== null && dragAxis === "x";
+
+      if (isActivelyDragging) {
+        // High-response sub-pixel tracking while dragging under cursor/finger
+        const follow = 1 - Math.exp(-38 * dt);
+        const prevAngle = currentAngle;
+        currentAngle += (targetAngle - currentAngle) * follow;
+        const instantVelocity = (currentAngle - prevAngle) / dt;
+        angleVelocity = angleVelocity * 0.45 + instantVelocity * 0.55;
+      } else {
+        // Critically-damped spring (zeta ~ 0.96): silky return/settle with zero bounce or jitter
+        const omega = 13.8;
+        const zeta = 0.96;
+        const displacement = targetAngle - currentAngle;
+        const accel = omega * omega * displacement - 2 * zeta * omega * angleVelocity;
+        angleVelocity += accel * dt;
+        currentAngle += angleVelocity * dt;
+      }
+
+      const tiltFollow = 1 - Math.exp(-16 * dt);
+      currentTiltX += (targetTiltX - currentTiltX) * tiltFollow;
+      currentTiltY += (targetTiltY - currentTiltY) * tiltFollow;
+
+      const angleDiff = Math.abs(targetAngle - currentAngle);
+      const tiltDiff =
+        Math.abs(targetTiltX - currentTiltX) + Math.abs(targetTiltY - currentTiltY);
+      const isFlipInMotion =
+        isActivelyDragging || angleDiff > 0.35 || Math.abs(angleVelocity) > 0.8;
+
+      portraitFlip.classList.toggle("is-flipping", isFlipInMotion);
+
+      if (
+        !isActivelyDragging &&
+        angleDiff < 0.02 &&
+        Math.abs(angleVelocity) < 0.04 &&
+        tiltDiff < 0.02
+      ) {
+        currentAngle = targetAngle;
+        angleVelocity = 0;
+        currentTiltX = targetTiltX;
+        currentTiltY = targetTiltY;
+
+        // Invisibly normalize completed 360deg revolutions back to [-180, 0, 180] when at rest
+        if (!isBackActive && baseAngle !== 0) {
+          baseAngle = 0;
+          currentAngle = 0;
+          targetAngle = 0;
+        } else if (isBackActive && Math.abs(baseAngle) > 180) {
+          const normalizedBack = baseAngle > 0 ? 180 : -180;
+          baseAngle = normalizedBack;
+          currentAngle = normalizedBack;
+          targetAngle = normalizedBack;
+        }
+
+        portraitFlip.classList.remove("is-flipping");
+        renderRotorTransform();
+        flipRafId = null;
+        lastFrameTime = 0;
+        return;
+      }
+
+      renderRotorTransform();
+      flipRafId = requestAnimationFrame(stepFlipPhysics);
+    };
+
+    const ensureFlipLoop = () => {
+      if (flipRafId === null) {
+        lastFrameTime = 0;
+        flipRafId = requestAnimationFrame(stepFlipPhysics);
+      }
+    };
+
+    const settleFlipGesture = () => {
+      const turnedFromBase = targetAngle - baseAngle;
+      const absTurn = Math.abs(turnedFromBase);
+
+      if (!isBackActive) {
+        // Currently on Main Hero: MUST return to Main Hero unless nearly 100% completed
+        if (absTurn >= COMPLETE_FLIP_TO_BACK_DEG) {
+          const dir = turnedFromBase >= 0 ? 1 : -1;
+          isBackActive = true;
+          baseAngle += dir * 180;
+          targetAngle = baseAngle;
+        } else {
+          targetAngle = baseAngle;
+        }
+      } else {
+        // Currently on Back Photo: return smoothly to Main Hero when swiped back
+        if (absTurn >= RETURN_TO_MAIN_DEG) {
+          const dir = turnedFromBase >= 0 ? 1 : -1;
+          isBackActive = false;
+          baseAngle += dir * 180;
+          targetAngle = baseAngle;
+        } else {
+          targetAngle = baseAngle;
+        }
+      }
+
+      // Condition release velocity so critically-damped spring never overshoots 0deg / ±180deg
+      const remaining = targetAngle - currentAngle;
+      if (remaining * angleVelocity > 0) {
+        const maxNoOvershootVel = 13.8 * Math.abs(remaining);
+        angleVelocity =
+          Math.sign(angleVelocity) * Math.min(Math.abs(angleVelocity), maxNoOvershootVel);
+      } else if (remaining * angleVelocity < 0) {
+        angleVelocity =
+          Math.sign(angleVelocity) * Math.min(140, Math.abs(angleVelocity) * 0.22);
+      }
+
+      syncFaceAccessibility();
+      ensureFlipLoop();
+    };
+
+    const endPointerDrag = (event) => {
+      if (activePointerId === null) return;
+      if (event && event.pointerId !== undefined && event.pointerId !== activePointerId) {
+        return;
+      }
+
+      const pointerToRelease = activePointerId;
+      const wasHorizontalDrag = dragAxis === "x";
+
+      activePointerId = null;
+      dragAxis = null;
+      portraitFlip.classList.remove("is-dragging");
+
+      try {
+        if (portraitFlip.hasPointerCapture(pointerToRelease)) {
+          portraitFlip.releasePointerCapture(pointerToRelease);
+        }
+      } catch {
+        // Ignore if pointer capture was already released by the browser
+      }
+
+      if (wasHorizontalDrag) {
+        settleFlipGesture();
+      } else {
+        targetAngle = baseAngle;
+        ensureFlipLoop();
+      }
+    };
+
+    portraitFlip.addEventListener("dragstart", (event) => {
+      event.preventDefault();
+    });
+
+    portraitFlip.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (activePointerId !== null) return;
+
+      activePointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      dragStartAngle = currentAngle;
+      targetTiltX = 0;
+      targetTiltY = 0;
+
+      if (event.pointerType === "mouse") {
+        dragAxis = "x";
+        portraitFlip.classList.add("is-dragging");
+        try {
+          portraitFlip.setPointerCapture(event.pointerId);
+        } catch {
+          // Safe fallback if synthetic event
+        }
+      } else {
+        // Wait for directional movement on touch/pen so vertical page scroll stays native
+        dragAxis = null;
+      }
+
+      ensureFlipLoop();
+    });
+
+    portraitFlip.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== activePointerId) return;
+
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+
+      if (dragAxis === null) {
+        if (Math.hypot(dx, dy) < 6) return;
+
+        if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+          dragAxis = "x";
+          startX = event.clientX;
+          dragStartAngle = currentAngle;
+          portraitFlip.classList.add("is-dragging");
+          try {
+            portraitFlip.setPointerCapture(event.pointerId);
+          } catch {
+            // Safe fallback
+          }
+        } else {
+          dragAxis = "y";
+          activePointerId = null;
+          portraitFlip.classList.remove("is-dragging");
+          targetAngle = baseAngle;
+          ensureFlipLoop();
+          return;
+        }
+      }
+
+      if (dragAxis !== "x") return;
+
+      const moveX = event.clientX - startX;
+      const cardWidth = Math.max(220, portraitFlip.clientWidth || 340);
+      const fullFlipDistance = Math.max(175, cardWidth * 0.68);
+      const rawAngle = dragStartAngle + (moveX / fullFlipDistance) * 180;
+
+      // Clamp within one 180deg flip from baseAngle with a soft 10deg tactile cushion
+      const turnFromBase = rawAngle - baseAngle;
+      const maxTurn = 180;
+      let clampedTurn = turnFromBase;
+
+      if (Math.abs(turnFromBase) > maxTurn) {
+        const overflow = Math.abs(turnFromBase) - maxTurn;
+        clampedTurn =
+          Math.sign(turnFromBase) * (maxTurn + Math.min(10, overflow * 0.12));
+      }
+
+      targetAngle = baseAngle + clampedTurn;
+      ensureFlipLoop();
+    });
+
+    // Lock horizontal touch slide on mobile Safari/Chrome once horizontal intent is confirmed
+    portraitFlip.addEventListener(
+      "touchmove",
+      (event) => {
+        if (dragAxis === "x" && event.cancelable) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    portraitFlip.addEventListener("pointerup", endPointerDrag);
+    portraitFlip.addEventListener("pointercancel", endPointerDrag);
+    portraitFlip.addEventListener("lostpointercapture", endPointerDrag);
+    window.addEventListener("blur", () => endPointerDrag());
+
+    if (!reduceMotion.matches && finePointer.matches) {
+      portraitStage?.addEventListener("pointermove", (event) => {
+        if (activePointerId !== null) return;
+
+        const bounds = portraitStage.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        targetTiltX = x * 5.5;
+        targetTiltY = y * -5.5;
+        ensureFlipLoop();
+      });
+
+      portraitStage?.addEventListener("pointerleave", () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+        ensureFlipLoop();
+      });
+    }
+  }
 
   if (!reduceMotion.matches && finePointer.matches) {
     let pointerFrame;
@@ -641,20 +962,6 @@ document.addEventListener("DOMContentLoaded", () => {
         pointerFrame = null;
       });
     }, { passive: true });
-
-    portraitStage?.addEventListener("pointermove", (event) => {
-      const bounds = portraitStage.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-      portraitStage.style.setProperty("--tilt-x", `${x * 7}deg`);
-      portraitStage.style.setProperty("--tilt-y", `${y * -7}deg`);
-    });
-
-    portraitStage?.addEventListener("pointerleave", () => {
-      portraitStage.style.removeProperty("--tilt-x");
-      portraitStage.style.removeProperty("--tilt-y");
-    });
 
     document.querySelectorAll(
       ".experience-item, .education-item, .skill-row, .mindset-panel, .achievement-grid, .contact-details > div"
